@@ -1,4 +1,4 @@
-## Interface: 100207
+## Interface: 120001
 ## Title: |cff00ccffKillThemAll|r
 ## Version: 1.6.4
 ## Notes: Randomly plays Old Gods whispers audio files
