@@ -379,13 +379,16 @@ function StartWaiting()
 		return;
 	end
 
-	l_fRandomTimeToWait = math.random(g_ktaCurrentSettings.m_iMinDelay, g_ktaCurrentSettings.m_iMaxDelay);
+	-- It is possible for the user to erase what's in the UI and if it's still selected and they hit "Set Delay", this can be nil and throw errors.
+	local iMinDelay = g_ktaCurrentSettings.m_iMinDelay or g_ktaCurrentSettings.m_default.m_iMinDelay;
+	local iMaxDelay = g_ktaCurrentSettings.m_iMaxDelay or g_ktaCurrentSettings.m_default.m_iMaxDelay;
+	l_fRandomTimeToWait = math.random(iMinDelay, iMaxDelay);
 	l_fTimeSinceLastSound = 0.0;
 end
 
 function PlayRandomSound(sSoundType)
 
-	if l_bLoading or g_ktaCurrentSettings.m_bDeactivated then
+	if l_bLoading or g_ktaCurrentSettings.m_bDeactivated or #g_currentGods == 0 then
 		return;
 	end
 
