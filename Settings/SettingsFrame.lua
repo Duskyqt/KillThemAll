@@ -11,10 +11,9 @@ local function SoundChannelDropDownListCheckButtonsVerifier(sValue)
 end
 
 
+local category, layout
 function OpenSettingsPanel()
-
-	InterfaceOptionsFrame_OpenToCategory("KillThemAll");
-	InterfaceOptionsFrame_OpenToCategory("KillThemAll");	-- Twice because once only opens the menu, not the right category, for some reason
+	Settings.OpenToCategory(category:GetID())
 end
 
 
@@ -35,6 +34,7 @@ local CreateOverrideButtons = nil;	--[[function(sButtonName, sAssociatedVariable
 local UpdateLabelColorAndButtonsVisibilityIfOverridden = nil; --[[function(sAssociatedVariableName)]]
 
 local DrawTestAudioButton = nil;	--[[function(parentFrame)]]
+
 
 
 function InitSettingsFrames()
@@ -165,9 +165,10 @@ function InitSettingsFrames()
 
 	DrawTestAudioButton(mainFrame);
 
-
 	-- BIND PANEL TO INTERFACE SETTINGS
-	InterfaceOptions_AddCategory(mainFrame);
+	category, layout = Settings.RegisterCanvasLayoutCategory(mainFrame, mainFrame.name, mainFrame.name);
+	Settings.RegisterAddOnCategory(category);
+	
 
 
 	l_interfaceSettingsFrame.panel = mainFrame;

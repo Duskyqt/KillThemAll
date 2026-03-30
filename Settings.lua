@@ -120,9 +120,10 @@ local function SetOverrideValue(sVariableName, value)
 	if sVariableName == "m_sGods" then
 		SetGods(value, true);
 	elseif sVariableName ==  "m_iMinDelay" or sVariableName ==  "m_iMaxDelay" then
-		SetDelay(g_ktaCurrentSettings.m_iMinDelay, g_ktaCurrentSettings.m_iMaxDelay, true);
+		StartWaiting();
+		CallEventListener(g_interfaceEventsListener, "OnDelayChanged");
 	elseif sVariableName == "m_sSoundChannel" then
-		SetSoundChannel(g_ktaCurrentSettings.m_sSoundChannel, true, false);
+		CallEventListener(g_interfaceEventsListener, "OnSoundChannelChanged");
 	elseif sVariableName ==  "m_bDeactivated" then
 		CallEventListener(g_interfaceEventsListener, "OnToggleDeactivated");
 	elseif sVariableName ==  "m_bMuteDuringCombat" then
@@ -200,9 +201,10 @@ function RemoveVariableOverride(sVariableName)
 	if sVariableName == "m_sGods" then
 		SetGods(GetWords(g_ktaCurrentSettings.m_sGods), true);
 	elseif sVariableName ==  "m_iMinDelay" or sVariableName ==  "m_iMaxDelay" then
-		SetDelay(g_ktaCurrentSettings.m_iMinDelay, g_ktaCurrentSettings.m_iMaxDelay, true);
+		StartWaiting();
+		CallEventListener(g_interfaceEventsListener, "OnDelayChanged");
 	elseif sVariableName == "m_sSoundChannel" then
-		SetSoundChannel(g_ktaCurrentSettings.m_sSoundChannel, true, false);
+		CallEventListener(g_interfaceEventsListener, "OnSoundChannelChanged");
 	elseif sVariableName ==  "m_bDeactivated" then
 		CallEventListener(g_interfaceEventsListener, "OnToggleDeactivated");
 	elseif sVariableName ==  "m_bMuteDuringCombat" then
@@ -284,7 +286,7 @@ local RecoverFromEarlierVersion = nil; --[[function()]]
 
 --[[local]] TryRecoverPreviousVersion = function()
 
-	local sCurrentAddonVersion = GetAddOnMetadata("KillThemAll", "Version");
+	local sCurrentAddonVersion = C_AddOns.GetAddOnMetadata("KillThemAll", "Version");
 	local sCurrentlySavedAddonVersion = S_sAddonVersion or S_AddonVersion;
 	S_sAddonVersion = sCurrentAddonVersion;
 
